@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Absensi Online</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      margin: 0;
+      padding: 20px;
+      color: #fff;
+    }
+    .container {
+      max-width: 700px;
+      margin: auto;
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    input {
+      background: #334155;
+      color: white;
+    }
+    button {
+      background: #22c55e;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #16a34a;
+    }
+    table {
+      width: 100%;
+      margin-top: 20px;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 10px;
+      border-bottom: 1px solid #334155;
+      text-align: center;
+    }
+    th {
+      background: #22c55e;
+    }
+    .hapus {
+      background: #ef4444;
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Absensi Online</h1>
+    <input type="text" id="nama" placeholder="Masukkan Nama">
+    <button onclick="tambahAbsensi()">Tambah Absensi</button>
+
+    <table>
+      <thead>
+        <tr>
+          <th>No</th>
+          <th>Nama</th>
+          <th>Waktu</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+      <tbody id="dataAbsensi"></tbody>
+    </table>
+  </div>
+
+  <script>
+    let data = JSON.parse(localStorage.getItem('absensi')) || [];
+
+    function render() {
+      const table = document.getElementById('dataAbsensi');
+      table.innerHTML = '';
+
+      data.forEach((item, index) => {
+        const row = table.insertRow();
+
+        row.insertCell(0).innerText = index + 1;
+        row.insertCell(1).innerText = item.nama;
+        row.insertCell(2).innerText = item.waktu;
+
+        const hapusBtn = document.createElement('button');
+        hapusBtn.innerText = 'Hapus';
